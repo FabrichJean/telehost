@@ -23,3 +23,7 @@ func NewTelegramClient(token, chatID string) *TelegramClient {
 		http:   &http.Client{},
 	}
 }
+
+func (c *TelegramClient) apiURL(method string) string {
+	return fmt.Sprintf("https://api.telegram.org/bot%s/%s", c.token, method)
+}
