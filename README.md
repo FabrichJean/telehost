@@ -22,3 +22,10 @@ de fichier de mapping à sauvegarder ou sauvegarder.
    - ou crée un canal privé, ajoute le bot comme admin, et utilise l'ID du
      canal (négatif, du type `-100xxxxxxxxxx`).
 3. Configure les variables, soit via un fichier `.env` (pratique en dev),
+   soit via de vraies variables d'environnement (recommandé en prod) :
+
+```bash
+cp .env.example .env
+# édite .env avec ton token et ton chat_id
+go run .
+```
