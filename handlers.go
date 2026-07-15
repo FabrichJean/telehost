@@ -94,3 +94,7 @@ const indexHTML = `<!doctype html>
     </form>
     <div id="result"></div>
   </div>
+
+  <p class="hint">Le fichier est stocké dans Telegram ; ce serveur génère juste un lien public stable.</p>
+
+  <script>
