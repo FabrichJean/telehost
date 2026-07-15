@@ -27,3 +27,7 @@ func NewTelegramClient(token, chatID string) *TelegramClient {
 func (c *TelegramClient) apiURL(method string) string {
 	return fmt.Sprintf("https://api.telegram.org/bot%s/%s", c.token, method)
 }
+
+func (c *TelegramClient) fileURL(filePath string) string {
+	return fmt.Sprintf("https://api.telegram.org/file/bot%s/%s", c.token, filePath)
+}
