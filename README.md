@@ -35,3 +35,13 @@ go run .
 variable déjà présente dans l'environnement — en prod, tu peux donc
 continuer à passer la config via de vraies env vars sans te soucier d'un
 éventuel `.env` qui traînerait.
+
+Variables d'environnement disponibles :
+
+| Variable | Défaut | Description |
+|---|---|---|
+| `TELEGRAM_BOT_TOKEN` | — (requis) | Token du bot Telegram |
+| `TELEGRAM_CHAT_ID` | — (requis) | Chat/canal où les fichiers sont stockés |
+| `PORT` | `8080` | Port d'écoute HTTP |
+| `PUBLIC_BASE_URL` | `http://localhost:$PORT` | Base des liens publics générés |
+| `MAX_UPLOAD_MB` | `20` | Taille max d'upload (voir limite ci-dessous) |
