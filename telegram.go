@@ -129,3 +129,17 @@ func (c *TelegramClient) ResolveFilePath(fileID string) (string, error) {
 	}
 	return out.Result.FilePath, nil
 }
+
+// OpenDownload streams the raw file bytes for a given Telegram file path.
+// Callers must close the returned ReadCloser.
+func (c *TelegramClient) OpenDownload(filePath string) (io.ReadCloser, int64, error) {
+	resp, err := c.http.Get(c.fileURL(filePath))
+	if err != nil {
+		return nil, 0, err
+	}
+	if resp.StatusCode != http.StatusOK {
+		resp.Body.Close()
+		return nil, 0, fmt.Errorf("telegram file download failed: HTTP %d", resp.StatusCode)
+	}
+	return resp.Body, resp.ContentLength, nil
+}
