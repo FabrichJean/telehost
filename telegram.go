@@ -54,3 +54,36 @@ type tgFile struct {
 	FilePath string `json:"file_path"`
 	FileSize int64  `json:"file_size"`
 }
+
+// UploadDocument sends a file to the configured storage chat and returns
+// the Telegram file_id that can later be used to fetch it back.
+func (c *TelegramClient) UploadDocument(fileName, mimeType string, r io.Reader) (*tgDocument, error) {
+	pr, pw := io.Pipe()
+	mw := multipart.NewWriter(pw)
+
+	go func() {
+		var err error
+		defer func() {
+			if err != nil {
+				pw.CloseWithError(err)
+			} else {
+				pw.Close()
+			}
+		}()
+
+		if err = mw.WriteField("chat_id", c.chatID); err != nil {
+			return
+		}
+
+		part, err := mw.CreatePart(map[string][]string{
+			"Content-Disposition": {fmt.Sprintf(`form-data; name="document"; filename=%q`, fileName)},
+			"Content-Type":        {mimeType},
+		})
+		if err != nil {
+			return
+		}
+		if _, err = io.Copy(part, r); err != nil {
+			return
+		}
+		err = mw.Close()
+	}()
