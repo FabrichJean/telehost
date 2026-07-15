@@ -98,3 +98,26 @@ const indexHTML = `<!doctype html>
   <p class="hint">Le fichier est stocké dans Telegram ; ce serveur génère juste un lien public stable.</p>
 
   <script>
+    const drop = document.getElementById('drop');
+    const input = document.getElementById('file');
+    const picked = document.getElementById('picked');
+    const form = document.getElementById('f');
+    const submitBtn = document.getElementById('submitBtn');
+    const result = document.getElementById('result');
+    const progressWrap = document.getElementById('progressWrap');
+    const progressBar = document.getElementById('progressBar');
+
+    function formatSize(bytes) {
+      if (bytes < 1024) return bytes + ' o';
+      const units = ['Ko', 'Mo', 'Go'];
+      let v = bytes, i = -1;
+      do { v /= 1024; i++; } while (v >= 1024 && i < units.length - 1);
+      return v.toFixed(1) + ' ' + units[i];
+    }
+
+    function showPicked() {
+      if (!input.files.length) { picked.style.display = 'none'; return; }
+      const file = input.files[0];
+      picked.innerHTML = '<strong>' + file.name + '</strong> — ' + formatSize(file.size);
+      picked.style.display = 'block';
+    }
