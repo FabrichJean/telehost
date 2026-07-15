@@ -37,3 +37,8 @@ func main() {
 	if err != nil || maxUploadMB <= 0 {
 		log.Fatalf("MAX_UPLOAD_MB invalide: %v", err)
 	}
+
+	srv := &Server{
+		tg:        NewTelegramClient(token, chatID),
+		publicURL: publicURL,
+		maxUpload: maxUploadMB << 20,
