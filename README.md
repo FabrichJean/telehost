@@ -11,3 +11,14 @@ du bot n'est jamais exposé dans l'URL publique.
 identifiant unique et non devinable) sert directement de clé dans l'URL
 publique. Le serveur est totalement sans état — pas de base de données, pas
 de fichier de mapping à sauvegarder ou sauvegarder.
+
+## Configuration
+
+1. Crée un bot via [@BotFather](https://t.me/BotFather) → récupère le token
+   (`TELEGRAM_BOT_TOKEN`).
+2. Choisis où les fichiers seront stockés :
+   - le plus simple : envoie un message au bot depuis ton propre compte,
+     puis récupère ton `chat_id` (ex. via `https://api.telegram.org/bot<TOKEN>/getUpdates`) ;
+   - ou crée un canal privé, ajoute le bot comme admin, et utilise l'ID du
+     canal (négatif, du type `-100xxxxxxxxxx`).
+3. Configure les variables, soit via un fichier `.env` (pratique en dev),
