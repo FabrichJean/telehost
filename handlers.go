@@ -276,3 +276,24 @@ func (s *Server) handleUpload(w http.ResponseWriter, r *http.Request) {
 		"url":     publicLink,
 	})
 }
+
+func (s *Server) handleDownload(w http.ResponseWriter, r *http.Request) {
+	// Path is /f/{file_id} or /f/{file_id}/{filename}
+	rest := strings.TrimPrefix(r.URL.Path, "/f/")
+	rawID := rest
+	fileName := ""
+	if idx := strings.Index(rest, "/"); idx != -1 {
+		rawID = rest[:idx]
+		fileName = rest[idx+1:]
+	}
+	fileID, err := url.PathUnescape(rawID)
+	if err != nil || fileID == "" {
+		http.NotFound(w, r)
+		return
+	}
+	if fileName != "" {
+		if unescaped, err := url.PathUnescape(fileName); err == nil {
+			fileName = unescaped
+		}
+	}
+
