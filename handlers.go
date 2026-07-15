@@ -66,3 +66,13 @@ const indexHTML = `<!doctype html>
   button:disabled { opacity: 0.6; cursor: not-allowed; }
   .progress-wrap { display: none; margin-top: 1rem; height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; }
   .progress-bar { height: 100%; width: 0%; background: var(--accent); transition: width .1s linear; }
+  #result { margin-top: 1.25rem; padding: 1rem; border-radius: 10px; font-size: 0.9rem; word-break: break-all; display: none; }
+  #result.ok { display: block; background: var(--ok-bg); border: 1px solid var(--ok-border); }
+  #result.err { display: block; background: var(--err-bg); border: 1px solid var(--err-border); }
+  #result a { color: var(--accent); font-weight: 600; }
+  .link-row { display: flex; gap: 0.5rem; align-items: center; margin-top: 0.5rem; }
+  .link-row input { flex: 1; padding: 0.4rem 0.6rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.85rem; }
+  .link-row button { width: auto; margin-top: 0; padding: 0.4rem 0.8rem; font-size: 0.85rem; }
+  .hint { color: var(--muted); font-size: 0.8rem; margin-top: 1.5rem; text-align: center; }
+</style>
+</head>
