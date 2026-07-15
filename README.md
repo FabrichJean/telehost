@@ -55,3 +55,18 @@ Variables d'environnement disponibles :
 curl -F "file=@mon-fichier.pdf" http://localhost:8080/upload
 # {"file_id":"BQACAgQAAxk...", "url":"http://localhost:8080/f/BQACAgQAAxk.../mon-fichier.pdf"}
 ```
+
+Le lien retourné est directement partageable et téléchargeable dans un
+navigateur.
+
+## Limite importante
+
+L'API Bot Telegram standard limite le **téléchargement** de fichiers par un
+bot à **20 Mo**, même si l'envoi (`sendDocument`) accepte jusqu'à 50 Mo. C'est
+pourquoi `MAX_UPLOAD_MB` vaut 20 par défaut : un fichier plus gros serait
+accepté à l'upload mais impossible à re-servir ensuite.
+
+Pour héberger des fichiers plus volumineux (jusqu'à ~2 Go), il faut
+faire tourner un [serveur Bot API local](https://github.com/tdlib/telegram-bot-api)
+et pointer `telegram.go` dessus (remplacer `api.telegram.org` par l'adresse
+de ton serveur local).
