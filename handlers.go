@@ -137,3 +137,23 @@ const indexHTML = `<!doctype html>
         showPicked();
       }
     });
+
+    function resetResult() {
+      result.className = '';
+      result.innerHTML = '';
+    }
+
+    function showError(msg) {
+      result.className = 'err';
+      result.textContent = 'Erreur : ' + msg;
+    }
+
+    function showSuccess(url) {
+      result.className = 'ok';
+      result.innerHTML =
+        '✅ Fichier hébergé.' +
+        '<div class="link-row">' +
+        '<input type="text" readonly value="' + url + '" id="linkInput">' +
+        '<button type="button" id="copyBtn">Copier</button>' +
+        '</div>' +
+        '<div style="margin-top:0.5rem"><a href="' + url + '" target="_blank" rel="noopener">Ouvrir le lien →</a></div>';
