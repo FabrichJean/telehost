@@ -70,3 +70,12 @@ Pour héberger des fichiers plus volumineux (jusqu'à ~2 Go), il faut
 faire tourner un [serveur Bot API local](https://github.com/tdlib/telegram-bot-api)
 et pointer `telegram.go` dessus (remplacer `api.telegram.org` par l'adresse
 de ton serveur local).
+
+## Sécurité du lien
+
+Le `file_id` dans l'URL est un identifiant Telegram opaque et à haute
+entropie (généré par Telegram, pas par nous) : il n'est pas plus devinable
+qu'un token d'accès classique, mais il ne porte aucune date d'expiration ni
+signature — toute personne qui obtient le lien peut télécharger le fichier
+indéfiniment (tant qu'il existe côté Telegram). Ne partage donc le lien
+qu'avec les personnes à qui tu veux vraiment donner accès.
