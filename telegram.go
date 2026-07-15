@@ -87,3 +87,25 @@ func (c *TelegramClient) UploadDocument(fileName, mimeType string, r io.Reader) 
 		}
 		err = mw.Close()
 	}()
+
+	req, err := http.NewRequest(http.MethodPost, c.apiURL("sendDocument"), pr)
+	if err != nil {
+		return nil, err
+	}
+	req.Header.Set("Content-Type", mw.FormDataContentType())
+
+	resp, err := c.http.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+
+	var out tgResponse[tgMessage]
+	if err := json.NewDecoder(resp.Body).Decode(&out); err != nil {
+		return nil, err
+	}
+	if !out.OK || out.Result.Document == nil {
+		return nil, fmt.Errorf("telegram sendDocument failed: %s", out.Description)
+	}
+	return out.Result.Document, nil
+}
