@@ -228,3 +228,33 @@ func (s *Server) writeJSONError(w http.ResponseWriter, status int, msg string) {
 	w.WriteHeader(status)
 	json.NewEncoder(w).Encode(map[string]string{"error": msg})
 }
+
+func (s *Server) handleUpload(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		s.writeJSONError(w, http.StatusMethodNotAllowed, "POST only")
+		return
+	}
+
+	r.Body = http.MaxBytesReader(w, r.Body, s.maxUpload+1<<20) // small margin for multipart overhead
+	if err := r.ParseMultipartForm(32 << 20); err != nil {
+		s.writeJSONError(w, http.StatusBadRequest, "fichier trop volumineux ou requête invalide")
+		return
+	}
+
+	file, header, err := r.FormFile("file")
+	if err != nil {
+		s.writeJSONError(w, http.StatusBadRequest, "champ 'file' manquant")
+		return
+	}
+	defer file.Close()
+
+	if header.Size > s.maxUpload {
+		s.writeJSONError(w, http.StatusRequestEntityTooLarge,
+			fmt.Sprintf("fichier trop volumineux (max %d MB)", s.maxUpload/(1<<20)))
+		return
+	}
+
+	mimeType := header.Header.Get("Content-Type")
+	if mimeType == "" {
+		mimeType = "application/octet-stream"
+	}
