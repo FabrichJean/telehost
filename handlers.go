@@ -121,3 +121,19 @@ const indexHTML = `<!doctype html>
       picked.innerHTML = '<strong>' + file.name + '</strong> — ' + formatSize(file.size);
       picked.style.display = 'block';
     }
+
+    drop.addEventListener('click', () => input.click());
+    input.addEventListener('change', showPicked);
+
+    ;['dragenter', 'dragover'].forEach(evt => drop.addEventListener(evt, (e) => {
+      e.preventDefault(); e.stopPropagation(); drop.classList.add('drag');
+    }));
+    ;['dragleave', 'drop'].forEach(evt => drop.addEventListener(evt, (e) => {
+      e.preventDefault(); e.stopPropagation(); drop.classList.remove('drag');
+    }));
+    drop.addEventListener('drop', (e) => {
+      if (e.dataTransfer.files.length) {
+        input.files = e.dataTransfer.files;
+        showPicked();
+      }
+    });
