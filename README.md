@@ -49,3 +49,9 @@ Variables d'environnement disponibles :
 ## Utilisation
 
 - Ouvre `http://localhost:8080/` pour uploader un fichier via le formulaire web.
+- Ou en ligne de commande :
+
+```bash
+curl -F "file=@mon-fichier.pdf" http://localhost:8080/upload
+# {"file_id":"BQACAgQAAxk...", "url":"http://localhost:8080/f/BQACAgQAAxk.../mon-fichier.pdf"}
+```
