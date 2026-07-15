@@ -166,3 +166,48 @@ const indexHTML = `<!doctype html>
         setTimeout(() => { btn.textContent = 'Copier'; }, 1500);
       });
     }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!input.files.length) return;
+      resetResult();
+
+      const xhr = new XMLHttpRequest();
+      const fd = new FormData();
+      fd.append('file', input.files[0]);
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Envoi en cours…';
+      progressWrap.style.display = 'block';
+      progressBar.style.width = '0%';
+
+      xhr.upload.addEventListener('progress', (e) => {
+        if (e.lengthComputable) {
+          progressBar.style.width = Math.round((e.loaded / e.total) * 100) + '%';
+        }
+      });
+
+      xhr.addEventListener('load', () => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Uploader';
+        progressWrap.style.display = 'none';
+        let data;
+        try { data = JSON.parse(xhr.responseText); } catch { data = {}; }
+        if (xhr.status >= 200 && xhr.status < 300 && data.url) {
+          showSuccess(data.url);
+        } else {
+          showError(data.error || ('HTTP ' + xhr.status));
+        }
+      });
+
+      xhr.addEventListener('error', () => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Uploader';
+        progressWrap.style.display = 'none';
+        showError('la requête a échoué');
+      });
+
+      xhr.open('POST', '/upload');
+      xhr.send(fd);
+    });
+  </script>
