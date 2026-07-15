@@ -39,3 +39,19 @@ const indexHTML = `<!doctype html>
     }
   }
   * { box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    max-width: 560px; margin: 4rem auto; padding: 0 1rem;
+    background: var(--bg); color: var(--text);
+  }
+  h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+  .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 0; margin-bottom: 1.5rem; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; }
+  #drop {
+    border: 2px dashed var(--border); border-radius: 12px; padding: 2.5rem 1rem;
+    text-align: center; cursor: pointer; transition: border-color .15s, background .15s;
+  }
+  #drop.drag { border-color: var(--accent); background: var(--ok-bg); }
+  #drop p { margin: 0.25rem 0; }
+  #drop .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+  #drop .browse { color: var(--accent); text-decoration: underline; }
