@@ -211,3 +211,5 @@ const indexHTML = `<!doctype html>
       xhr.send(fd);
     });
   </script>
+</body>
+</html>`
