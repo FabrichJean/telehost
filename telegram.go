@@ -109,3 +109,23 @@ func (c *TelegramClient) UploadDocument(fileName, mimeType string, r io.Reader) 
 	}
 	return out.Result.Document, nil
 }
+
+// ResolveFilePath asks Telegram for the current download path of a
+// previously stored file_id. The path is short-lived, so callers should
+// fetch it fresh for every download rather than caching it.
+func (c *TelegramClient) ResolveFilePath(fileID string) (string, error) {
+	resp, err := c.http.Get(c.apiURL("getFile") + "?file_id=" + fileID)
+	if err != nil {
+		return "", err
+	}
+	defer resp.Body.Close()
+
+	var out tgResponse[tgFile]
+	if err := json.NewDecoder(resp.Body).Decode(&out); err != nil {
+		return "", err
+	}
+	if !out.OK {
+		return "", fmt.Errorf("telegram getFile failed: %s", out.Description)
+	}
+	return out.Result.FilePath, nil
+}
