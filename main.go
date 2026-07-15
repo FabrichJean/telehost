@@ -42,3 +42,9 @@ func main() {
 		tg:        NewTelegramClient(token, chatID),
 		publicURL: publicURL,
 		maxUpload: maxUploadMB << 20,
+	}
+
+	mux := http.NewServeMux()
+	mux.HandleFunc("/", srv.handleIndex)
+	mux.HandleFunc("/upload", srv.handleUpload)
+	mux.HandleFunc("/f/", srv.handleDownload)
