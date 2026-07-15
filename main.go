@@ -48,3 +48,9 @@ func main() {
 	mux.HandleFunc("/", srv.handleIndex)
 	mux.HandleFunc("/upload", srv.handleUpload)
 	mux.HandleFunc("/f/", srv.handleDownload)
+
+	log.Printf("telehost écoute sur :%s (lien public: %s)", port, publicURL)
+	if err := http.ListenAndServe(":"+port, mux); err != nil {
+		log.Fatal(err)
+	}
+}
