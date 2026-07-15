@@ -45,3 +45,7 @@ Variables d'environnement disponibles :
 | `PORT` | `8080` | Port d'écoute HTTP |
 | `PUBLIC_BASE_URL` | `http://localhost:$PORT` | Base des liens publics générés |
 | `MAX_UPLOAD_MB` | `20` | Taille max d'upload (voir limite ci-dessous) |
+
+## Utilisation
+
+- Ouvre `http://localhost:8080/` pour uploader un fichier via le formulaire web.
