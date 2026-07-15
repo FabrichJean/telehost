@@ -29,3 +29,9 @@ cp .env.example .env
 # édite .env avec ton token et ton chat_id
 go run .
 ```
+
+`.env` est chargé automatiquement au démarrage (via
+[joho/godotenv](https://github.com/joho/godotenv)) et n'écrase jamais une
+variable déjà présente dans l'environnement — en prod, tu peux donc
+continuer à passer la config via de vraies env vars sans te soucier d'un
+éventuel `.env` qui traînerait.
