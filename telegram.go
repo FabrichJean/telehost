@@ -31,3 +31,26 @@ func (c *TelegramClient) apiURL(method string) string {
 func (c *TelegramClient) fileURL(filePath string) string {
 	return fmt.Sprintf("https://api.telegram.org/file/bot%s/%s", c.token, filePath)
 }
+
+type tgResponse[T any] struct {
+	OK          bool   `json:"ok"`
+	Description string `json:"description"`
+	Result      T      `json:"result"`
+}
+
+type tgDocument struct {
+	FileID   string `json:"file_id"`
+	FileName string `json:"file_name"`
+	MimeType string `json:"mime_type"`
+	FileSize int64  `json:"file_size"`
+}
+
+type tgMessage struct {
+	Document *tgDocument `json:"document"`
+}
+
+type tgFile struct {
+	FileID   string `json:"file_id"`
+	FilePath string `json:"file_path"`
+	FileSize int64  `json:"file_size"`
+}
