@@ -157,3 +157,12 @@ const indexHTML = `<!doctype html>
         '<button type="button" id="copyBtn">Copier</button>' +
         '</div>' +
         '<div style="margin-top:0.5rem"><a href="' + url + '" target="_blank" rel="noopener">Ouvrir le lien →</a></div>';
+      document.getElementById('copyBtn').addEventListener('click', () => {
+        const el = document.getElementById('linkInput');
+        el.select();
+        navigator.clipboard?.writeText(url);
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = 'Copié !';
+        setTimeout(() => { btn.textContent = 'Copier'; }, 1500);
+      });
+    }
