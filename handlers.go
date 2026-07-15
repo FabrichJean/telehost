@@ -55,3 +55,14 @@ const indexHTML = `<!doctype html>
   #drop p { margin: 0.25rem 0; }
   #drop .icon { font-size: 2rem; margin-bottom: 0.5rem; }
   #drop .browse { color: var(--accent); text-decoration: underline; }
+  input[type=file] { display: none; }
+  #picked { display: none; margin-top: 1rem; font-size: 0.9rem; color: var(--muted); }
+  #picked strong { color: var(--text); }
+  button {
+    background: var(--accent); color: white; border: none; padding: 0.65rem 1.4rem;
+    border-radius: 8px; font-size: 1rem; cursor: pointer; width: 100%; margin-top: 1rem;
+  }
+  button:hover { background: var(--accent-hover); }
+  button:disabled { opacity: 0.6; cursor: not-allowed; }
+  .progress-wrap { display: none; margin-top: 1rem; height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; }
+  .progress-bar { height: 100%; width: 0%; background: var(--accent); transition: width .1s linear; }
