@@ -76,3 +76,21 @@ const indexHTML = `<!doctype html>
   .hint { color: var(--muted); font-size: 0.8rem; margin-top: 1.5rem; text-align: center; }
 </style>
 </head>
+<body>
+  <h1>Telehost</h1>
+  <p class="subtitle">Héberge un fichier via Telegram, avec un lien public.</p>
+
+  <div class="card">
+    <form id="f">
+      <div id="drop">
+        <div class="icon">📎</div>
+        <p><strong>Glisse un fichier ici</strong></p>
+        <p>ou <span class="browse">parcourir</span></p>
+        <input type="file" name="file" id="file" required>
+      </div>
+      <div id="picked"></div>
+      <div class="progress-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
+      <button type="submit" id="submitBtn">Uploader</button>
+    </form>
+    <div id="result"></div>
+  </div>
