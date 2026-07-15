@@ -29,3 +29,11 @@ func main() {
 	if token == "" || chatID == "" {
 		log.Fatal("TELEGRAM_BOT_TOKEN et TELEGRAM_CHAT_ID sont requis (voir README)")
 	}
+
+	port := getenv("PORT", "8080")
+	publicURL := strings.TrimRight(getenv("PUBLIC_BASE_URL", "http://localhost:"+port), "/")
+
+	maxUploadMB, err := strconv.ParseInt(getenv("MAX_UPLOAD_MB", "20"), 10, 64)
+	if err != nil || maxUploadMB <= 0 {
+		log.Fatalf("MAX_UPLOAD_MB invalide: %v", err)
+	}
