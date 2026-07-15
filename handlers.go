@@ -258,3 +258,21 @@ func (s *Server) handleUpload(w http.ResponseWriter, r *http.Request) {
 	if mimeType == "" {
 		mimeType = "application/octet-stream"
 	}
+
+	doc, err := s.tg.UploadDocument(header.Filename, mimeType, file)
+	if err != nil {
+		log.Printf("upload to telegram failed: %v", err)
+		s.writeJSONError(w, http.StatusBadGateway, "échec de l'envoi vers Telegram")
+		return
+	}
+
+	// Pas de base de données : le file_id Telegram (déjà un identifiant
+	// unique et non devinable) sert directement de clé dans l'URL publique.
+	publicLink := fmt.Sprintf("%s/f/%s/%s", s.publicURL, url.PathEscape(doc.FileID), url.PathEscape(header.Filename))
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(map[string]string{
+		"file_id": doc.FileID,
+		"url":     publicLink,
+	})
+}
