@@ -297,3 +297,34 @@ func (s *Server) handleDownload(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
+	filePath, err := s.tg.ResolveFilePath(fileID)
+	if err != nil {
+		log.Printf("resolve file path failed for %s: %v", fileID, err)
+		http.Error(w, "fichier indisponible", http.StatusBadGateway)
+		return
+	}
+
+	body, size, err := s.tg.OpenDownload(filePath)
+	if err != nil {
+		log.Printf("download failed for %s: %v", fileID, err)
+		http.Error(w, "fichier indisponible", http.StatusBadGateway)
+		return
+	}
+	defer body.Close()
+
+	ct := mime.TypeByExtension(filepath.Ext(fileName))
+	if ct == "" {
+		ct = "application/octet-stream"
+	}
+	w.Header().Set("Content-Type", ct)
+	if fileName != "" {
+		w.Header().Set("Content-Disposition", fmt.Sprintf(`inline; filename=%q`, fileName))
+	}
+	if size > 0 {
+		w.Header().Set("Content-Length", fmt.Sprintf("%d", size))
+	}
+
+	if _, err := io.Copy(w, body); err != nil {
+		log.Printf("streaming to client failed for %s: %v", fileID, err)
+	}
+}
